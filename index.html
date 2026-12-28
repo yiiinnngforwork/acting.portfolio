@@ -41,19 +41,22 @@
     </div>
   </header>
 
-  <main id="top" class="max-w-5xl mx-auto px-6 py-12 space-y-24">
+    <!-- 一、首頁氛圍形象照與姓名（橫式滿版＋右至左漸層黑底） -->
+  <section class="relative w-full h-[55vh] md:h-[65vh] min-h-[420px] bg-[#EAE6DF] overflow-hidden">
+    <img id="heroImage" src="https://placehold.co/1600x900/EAE6DF/7A7670?text=Hero+Banner" alt="氛圍形象照" class="w-full h-full object-cover object-center" />
+    <!-- 右至左變淡的漸層黑底 -->
+    <div class="absolute inset-0 bg-gradient-to-l from-black/80 via-black/35 to-transparent"></div>
+    <!-- 文字區（靠右對齊，壓在漸層黑底上） -->
+    <div class="absolute inset-0 max-w-5xl mx-auto px-6 flex items-center justify-end">
+      <div class="text-right space-y-3 text-white">
+        <p class="text-xs tracking-[0.25em] text-white/80 uppercase">Acting Portfolio</p>
+        <h1 id="heroName" class="font-serif-tc text-4xl md:text-6xl font-semibold tracking-wider drop-shadow-sm">姜盈禎</h1>
+        <p id="heroEngName" class="font-serif-tc text-xl md:text-2xl text-white/85 tracking-widest drop-shadow-sm">Chiang Ying-Chen</p>
+      </div>
+    </div>
+  </section>
 
-    <!-- 一、首頁氛圍形象照與姓名 -->
-    <section class="grid md:grid-cols-12 gap-8 items-center">
-      <div class="md:col-span-5 aspect-[4/5] bg-[#EAE6DF] overflow-hidden">
-        <img id="heroImage" src="https://placehold.co/800x1000/EAE6DF/7A7670?text=Hero+Portrait" alt="氛圍形象照" class="w-full h-full object-cover" />
-      </div>
-      <div class="md:col-span-7 space-y-4">
-        <p class="text-xs tracking-[0.25em] text-[#7A7670] uppercase">Acting Portfolio</p>
-        <h1 id="heroName" class="font-serif-tc text-4xl md:text-5xl tracking-wider">姜盈禎</h1>
-        <p id="heroEngName" class="font-serif-tc text-xl text-[#6B6760] tracking-widest">Chiang Ying-Chen</p>
-      </div>
-    </section>
+  <main id="top" class="max-w-5xl mx-auto px-6 py-16 space-y-24">
 
     <!-- 二、現況試鏡照與基本資料／自我介紹 -->
     <section id="profile" class="scroll-mt-24 grid md:grid-cols-12 gap-10">
@@ -74,7 +77,7 @@
       </div>
       
       <div class="md:col-span-7 flex flex-col justify-center space-y-6">
-        <h2 class="font-serif-tc text-2xl tracking-wider border-b border-[#E5E2DC] pb-3">基本資料 / Profile</h2>
+        <h2 class="font-serif-tc text-2xl font-semibold tracking-wider border-b border-[#E5E2DC] pb-3">基本資料 / Profile</h2>
 
         <dl class="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-6 text-sm">
           <div><dt class="text-[#7A7670] text-xs mb-0.5">姓名</dt><dd id="profileName">姜盈禎 Chiang Ying-Chen</dd></div>
@@ -106,28 +109,28 @@
     <!-- 三、Showreel 與各語言自我介紹（並排點擊放大播放） -->
     <section id="reels" class="scroll-mt-24 space-y-12">
       <div id="showreelBlock" class="space-y-4">
-        <h2 class="font-serif-tc text-2xl tracking-wider border-b border-[#E5E2DC] pb-3">Showreel</h2>
+        <h2 class="font-serif-tc text-2xl font-semibold tracking-wider border-b border-[#E5E2DC] pb-3">Showreel</h2>
         <div class="aspect-video bg-[#EAE6DF] overflow-hidden">
           <iframe id="showreelFrame" class="w-full h-full" src="" title="Showreel" frameborder="0" allowfullscreen></iframe>
         </div>
       </div>
 
       <div id="selfTapeBlock" class="space-y-4">
-        <h3 class="font-serif-tc text-lg tracking-wider">各語言自我介紹 / Self-Tape</h3>
+        <h3 class="font-serif-tc text-lg font-semibold tracking-wider">各語言自我介紹 / Self-Tape</h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="selfTapeGrid"></div>
       </div>
     </section>
 
     <!-- 三之一、其他形象照／生活照／造型照 -->
     <section id="gallery" class="hidden scroll-mt-24 space-y-6">
-      <h2 class="font-serif-tc text-2xl tracking-wider border-b border-[#E5E2DC] pb-3">形象照與生活照 / Gallery</h2>
+      <h2 class="font-serif-tc text-2xl font-semibold tracking-wider border-b border-[#E5E2DC] pb-3">形象照與生活照 / Gallery</h2>
       <div id="galleryGrid" class="grid grid-cols-2 md:grid-cols-3 gap-4"></div>
     </section>
 
     <!-- 四、作品一覽 -->
     <section id="works" class="scroll-mt-24 space-y-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E5E2DC] pb-3">
-        <h2 class="font-serif-tc text-2xl tracking-wider">作品一覽 / Filmography</h2>
+        <h2 class="font-serif-tc text-2xl font-semibold tracking-wider">作品一覽 / Filmography</h2>
         <div class="flex flex-wrap gap-2 text-xs" id="workFilters"></div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="worksGrid"></div>
@@ -136,7 +139,7 @@
     <!-- 五、重點標籤（語言、運動、才藝）與六、課程進修 -->
     <section id="skills" class="scroll-mt-24 space-y-12">
       <div class="space-y-6">
-        <h2 class="font-serif-tc text-2xl tracking-wider border-b border-[#E5E2DC] pb-3">重點標籤 / Skills</h2>
+        <h2 class="font-serif-tc text-2xl font-semibold tracking-wider border-b border-[#E5E2DC] pb-3">語言與技能 / Skills</h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
           <div>
             <h3 class="text-xs tracking-widest text-[#7A7670] uppercase mb-3">語言能力</h3>
@@ -154,14 +157,14 @@
       </div>
 
       <div class="space-y-6">
-        <h2 class="font-serif-tc text-2xl tracking-wider border-b border-[#E5E2DC] pb-3">課程進修 / Training</h2>
+        <h2 class="font-serif-tc text-2xl font-semibold tracking-wider border-b border-[#E5E2DC] pb-3">課程進修 / Training</h2>
         <ul id="trainingList" class="divide-y divide-[#E5E2DC] text-sm"></ul>
       </div>
     </section>
 
     <!-- 七、底部聯繫方式與 PDF 履歷下載 -->
     <footer id="contact" class="scroll-mt-24 pt-12 border-t border-[#E5E2DC] pb-16 space-y-6">
-      <h2 id="contactHeading" class="font-serif-tc text-2xl tracking-wider">工作聯繫 / Contact</h2>
+      <h2 id="contactHeading" class="font-serif-tc text-2xl font-semibold tracking-wider">工作聯繫 / Contact</h2>
       <div id="footerMgmtBlock" class="hidden space-y-1 text-sm bg-[#F2F0EC] p-5">
         <p class="font-medium" id="footerMgmtCompany"></p>
         <p id="footerMgmtAgent" class="text-[#4A4844]"></p>
@@ -444,7 +447,7 @@
     <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-center justify-center">
       <span class="w-11 h-11 rounded-full bg-[#F9F8F6]/90 text-[#2A2927] flex items-center justify-center text-sm pl-0.5">▶</span>
     </div>
-    <p class="absolute bottom-3 left-4 text-base font-medium tracking-wider text-white">${item["語言"] || ""}</p>
+    <p class="absolute bottom-3 left-4 text-xl md:text-2xl font-medium tracking-wider text-white">${item["語言"] || ""}</p>
   </div>
 </button>
         `;
