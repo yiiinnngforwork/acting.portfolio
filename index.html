@@ -389,6 +389,7 @@
     }
 
     // 2. 渲染照片區（現況試鏡照 + 其他形象照／生活照）
+    let currentAuditionIdx = 0;
     function renderPhotos(rows) {
       auditionPhotos = rows
         .filter(r => (r["類別"] || "").trim() === "試鏡照" && r["圖片網址"])
@@ -400,11 +401,6 @@
 
       if (auditionPhotos.length > 0) {
         document.getElementById("auditionMainImg").src = auditionPhotos[0]["圖片網址"];
-        document.getElementById("auditionButtons").innerHTML = auditionPhotos.map((p, idx) => `
-          <button onclick="switchAuditionImg(${idx})" class="flex-1 min-w-[70px] py-2 text-xs border border-[#D8D4CC] hover:border-[#2A2927] transition-colors">
-            ${p["圖片說明或角度"] || `照片 ${idx + 1}`}
-          </button>
-        `).join("");
       }
 
       if (galleryPhotos.length > 0) {
@@ -417,10 +413,11 @@
       }
     }
 
-    function switchAuditionImg(idx) {
-      if (auditionPhotos[idx]) {
-        document.getElementById("auditionMainImg").src = auditionPhotos[idx]["圖片網址"];
-      }
+    function changeAuditionImg(step) {
+  if (auditionPhotos.length === 0) return;
+  currentAuditionIdx = (currentAuditionIdx + step + auditionPhotos.length) % auditionPhotos.length;
+  document.getElementById("auditionMainImg").src = auditionPhotos[currentAuditionIdx]["圖片網址"];
+}
     }
 
     // 3. 渲染各語言自我介紹影片
@@ -437,20 +434,20 @@
         const fallbackUrl = ytMatch ? `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg` : "";
 
         return `
-          <button onclick="openVideoModal('${embedUrl}')" class="group text-left space-y-2">
-            <div class="relative aspect-video bg-[#EAE6DF] overflow-hidden">
-              <img
-                src="${thumbUrl}"
-                alt="${item["語言"] || "自我介紹"}"
-                onerror="if('${fallbackUrl}' && this.src !== '${fallbackUrl}') this.src='${fallbackUrl}';"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-              />
-              <div class="absolute inset-0 bg-black/25 flex items-center justify-center group-hover:bg-black/40 transition-colors">
-                <span class="w-11 h-11 rounded-full bg-[#F9F8F6]/90 text-[#2A2927] flex items-center justify-center text-sm pl-0.5">▶</span>
-              </div>
-            </div>
-            <p class="text-sm tracking-wider">${item["語言"] || ""}</p>
-          </button>
+          <button onclick="openVideoModal('${embedUrl}')" class="group text-left">
+  <div class="relative aspect-video bg-[#EAE6DF] overflow-hidden">
+    <img
+      src="${thumbUrl}"
+      alt="${item["語言"] || "自我介紹"}"
+      onerror="if('${fallbackUrl}' && this.src !== '${fallbackUrl}') this.src='${fallbackUrl}';"
+      class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+    />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex items-center justify-center">
+      <span class="w-11 h-11 rounded-full bg-[#F9F8F6]/90 text-[#2A2927] flex items-center justify-center text-sm pl-0.5">▶</span>
+    </div>
+    <p class="absolute bottom-3 left-4 text-base font-medium tracking-wider text-white">${item["語言"] || ""}</p>
+  </div>
+</button>
         `;
       }).join("");
     }
@@ -471,23 +468,29 @@
       renderWorks();
     }
 
-    function renderWorks() {
-      const list = currentCategory === "全部" ? portfolioData : portfolioData.filter(w => w.category === currentCategory);
-      document.getElementById("worksGrid").innerHTML = list.map(work => `
-        <article onclick="openWorkModal(${work.id})" class="group cursor-pointer space-y-2.5">
-          <div class="aspect-[16/10] bg-[#EAE6DF] overflow-hidden">
-            <img src="${work.cover || 'https://placehold.co/800x500/EAE6DF/7A7670?text=Still'}" alt="${work.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-          </div>
-          <div class="flex justify-between items-end gap-2">
-            <h3 class="font-serif-tc text-lg leading-none">${work.title}</h3>
-            <div class="text-right leading-tight shrink-0">
-              <p class="text-xs text-[#7A7670]">${work.year}</p>
-              <p class="text-xs text-[#4A4844]">${work.role}</p>
+   function renderWorks() {
+  const list = currentCategory === "全部" ? portfolioData : portfolioData.filter(w => w.category === currentCategory);
+  document.getElementById("worksGrid").innerHTML = list.map(work => {
+    const roleText = work.role ? (work.role.startsWith("飾") ? work.role : `飾 ${work.role}`) : "";
+    return `
+      <article onclick="openWorkModal(${work.id})" class="group cursor-pointer">
+        <div class="relative aspect-[16/10] bg-[#EAE6DF] overflow-hidden">
+          <img src="${work.cover || 'https://placehold.co/800x500/EAE6DF/7A7670?text=Still'}" alt="${work.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          <!-- 半透明漸層黑底 -->
+          <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+          <!-- 白色文字層 -->
+          <div class="absolute inset-x-0 bottom-0 p-4 flex justify-between items-end gap-2 text-white">
+            <h3 class="font-serif-tc text-lg leading-none drop-shadow-sm">${work.title}</h3>
+            <div class="text-right leading-tight shrink-0 drop-shadow-sm">
+              <p class="text-xs text-white/80">${work.year}</p>
+              <p class="text-xs text-white/95">${roleText}</p>
             </div>
           </div>
-        </article>
-      `).join("");
-    }
+        </div>
+      </article>
+    `;
+  }).join("");
+}
 
     function openWorkModal(id) {
       const work = portfolioData.find(w => w.id === id);
