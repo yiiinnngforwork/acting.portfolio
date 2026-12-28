@@ -41,22 +41,22 @@
     </div>
   </header>
 
-    <!-- 一、首頁氛圍形象照與姓名（橫式滿版＋右至左漸層黑底） -->
-  <section class="relative w-full h-[65vh] md:h-[75vh] min-h-[420px] bg-[#EAE6DF] overflow-hidden">
-    <img id="heroImage" src="https://placehold.co/1600x900/EAE6DF/7A7670?text=Hero+Banner" alt="氛圍形象照" class="w-full h-full object-cover object-center" />
-    <!-- 右至左變淡的漸層黑底 -->
-    <div class="absolute inset-0 bg-gradient-to-l from-black/80 via-black/35 to-transparent"></div>
-    <!-- 文字區（靠右對齊，壓在漸層黑底上） -->
-    <div class="absolute inset-0 max-w-5xl mx-auto px-6 flex items-center justify-end">
-      <div class="text-right space-y-3 text-white">
-        <p class="text-xs tracking-[0.25em] text-white/80 uppercase">Acting Portfolio</p>
-        <h1 id="heroName" class="font-serif-tc text-4xl md:text-6xl font-semibold tracking-wider drop-shadow-sm">姜盈禎</h1>
-        <p id="heroEngName" class="font-serif-tc text-xl md:text-2xl text-white/85 tracking-widest drop-shadow-sm">Chiang Ying-Chen</p>
-      </div>
-    </div>
-  </section>
-
   <main id="top" class="max-w-5xl mx-auto px-6 py-16 space-y-24">
+    
+    <!-- 一、首頁氛圍形象照與姓名（置中固定比例＋不切人頭＋右至左漸層黑底） -->
+    <section class="relative w-full aspect-[3/2] md:aspect-[3/2] bg-[#EAE6DF] overflow-hidden">
+      <img id="heroImage" src="https://placehold.co/1600x900/EAE6DF/7A7670?text=Hero+Banner" alt="氛圍形象照" class="w-full h-full object-cover object-[50%_0%]" />
+      <!-- 右至左變淡的漸層黑底 -->
+      <div class="absolute inset-0 bg-gradient-to-l from-black/80 via-black/35 to-transparent"></div>
+      <!-- 文字區（靠右對齊，壓在漸層黑底上） -->
+      <div class="absolute inset-0 px-6 md:px-12 flex items-center justify-end">
+        <div class="text-right space-y-2 md:space-y-3 text-white">
+          <p class="text-xs tracking-[0.25em] text-white/80 uppercase">Acting Portfolio</p>
+          <h1 id="heroName" class="font-serif-tc text-3xl md:text-5xl font-semibold tracking-wider drop-shadow-sm">姜盈禎</h1>
+          <p id="heroEngName" class="font-serif-tc text-lg md:text-2xl text-white/85 tracking-widest drop-shadow-sm">Chiang Ying-Chen</p>
+        </div>
+      </div>
+    </section>
 
     <!-- 二、現況試鏡照與基本資料／自我介紹 -->
     <section id="profile" class="scroll-mt-24 grid md:grid-cols-12 gap-10">
