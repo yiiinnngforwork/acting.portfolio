@@ -262,6 +262,21 @@
     const categories = ["全部", "短片", "MV", "影集", "電影", "劇場"];
     let currentCategory = "全部";
 
+    // ★ 新增：自動將 Google 雲端硬碟分享連結轉為圖片直連網址 ★
+    function formatImageUrl(url) {
+      if (!url) return "";
+      const trimmed = url.trim();
+      // 匹配 drive.google.com/file/d/檔案ID/... 或 open?id=檔案ID
+      const driveMatch =
+        trimmed.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) ||
+        trimmed.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/) ||
+        trimmed.match(/drive\.google\.com\/uc\?.*id=([a-zA-Z0-9_-]+)/);
+      if (driveMatch && driveMatch[1]) {
+        return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+      }
+      return trimmed;
+    }
+
     // 工具：讀取單一 CSV 分頁
     function fetchCSV(url) {
       return new Promise((resolve) => {
@@ -287,10 +302,10 @@
       return url.trim();
     }
 
-    // 工具：自動抓取 YouTube 預設縮圖（有填自訂縮圖就優先用自訂的）
+    // 工具：自動抓取 YouTube 預設縮圖（有填自訂縮圖就優先用自訂的，並支援雲端硬碟連結自動轉換）
     function getSelfTapeThumb(item) {
       if (item["縮圖網址"] && item["縮圖網址"].trim() !== "") {
-        return item["縮圖網址"].trim();
+        return formatImageUrl(item["縮圖網址"]);
       }
       const match = (item["影片嵌入連結"] || "").match(/(?:embed\/|v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
       if (match && match[1]) {
@@ -318,7 +333,7 @@
       document.getElementById("profileBio").textContent = data["自我介紹"] || "";
 
       if (data["首頁氛圍照網址"]) {
-        document.getElementById("heroImage").src = data["首頁氛圍照網址"].trim();
+        document.getElementById("heroImage").src = formatImageUrl(data["首頁氛圍照網址"]);
       }
 
       // 聯繫 Email 與 IG
@@ -366,11 +381,16 @@
 
     // 2. 渲染照片區（現況試鏡照 + 其他形象照／生活照）
     function renderPhotos(rows) {
-      auditionPhotos = rows.filter(r => (r["類別"] || "").trim() === "試鏡照" && r["圖片網址"]);
-      const galleryPhotos = rows.filter(r => (r["類別"] || "").trim() === "其他形象照" && r["圖片網址"]);
+      auditionPhotos = rows
+        .filter(r => (r["類別"] || "").trim() === "試鏡照" && r["圖片網址"])
+        .map(r => ({ ...r, "圖片網址": formatImageUrl(r["圖片網址"]) }));
+
+      const galleryPhotos = rows
+        .filter(r => (r["類別"] || "").trim() === "其他形象照" && r["圖片網址"])
+        .map(r => ({ ...r, "圖片網址": formatImageUrl(r["圖片網址"]) }));
 
       if (auditionPhotos.length > 0) {
-        document.getElementById("auditionMainImg").src = auditionPhotos[0]["圖片網址"].trim();
+        document.getElementById("auditionMainImg").src = auditionPhotos[0]["圖片網址"];
         document.getElementById("auditionButtons").innerHTML = auditionPhotos.map((p, idx) => `
           <button onclick="switchAuditionImg(${idx})" class="flex-1 min-w-[70px] py-2 text-xs border border-[#D8D4CC] hover:border-[#2A2927] transition-colors">
             ${p["圖片說明或角度"] || `照片 ${idx + 1}`}
@@ -381,8 +401,8 @@
       if (galleryPhotos.length > 0) {
         document.getElementById("gallery").classList.remove("hidden");
         document.getElementById("galleryGrid").innerHTML = galleryPhotos.map(p => `
-          <div onclick="openImageModal('${p["圖片網址"].trim()}')" class="aspect-[4/5] bg-[#EAE6DF] overflow-hidden cursor-pointer group">
-            <img src="${p["圖片網址"].trim()}" alt="${p["圖片說明或角度"] || "形象照"}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          <div onclick="openImageModal('${p["圖片網址"]}')" class="aspect-[4/5] bg-[#EAE6DF] overflow-hidden cursor-pointer group">
+            <img src="${p["圖片網址"]}" alt="${p["圖片說明或角度"] || "形象照"}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
           </div>
         `).join("");
       }
@@ -390,7 +410,7 @@
 
     function switchAuditionImg(idx) {
       if (auditionPhotos[idx]) {
-        document.getElementById("auditionMainImg").src = auditionPhotos[idx]["圖片網址"].trim();
+        document.getElementById("auditionMainImg").src = auditionPhotos[idx]["圖片網址"];
       }
     }
 
@@ -576,9 +596,9 @@
         .map((r, idx) => {
           const extraStills = (r["其他劇照網址"] || "")
             .split(",")
-            .map(s => s.trim())
+            .map(s => formatImageUrl(s))
             .filter(Boolean);
-          const cover = (r["封面劇照網址"] || "").trim();
+          const cover = formatImageUrl(r["封面劇照網址"]);
           const stills = [cover, ...extraStills].filter(Boolean);
           return {
             id: idx + 1,
