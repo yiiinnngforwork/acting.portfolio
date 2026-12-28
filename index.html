@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- 隱私設定：禁止搜尋引擎收錄與保留快取 -->
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <title>姜盈禎 Chiang Ying-Chen｜演員履歷 Actor Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 引入 PapaParse 以穩定解析 Google 試算表 CSV（支援欄位內換行與逗號） -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #F9F8F6;
+      color: #2A2927;
+    }
+    .font-serif-tc {
+      font-family: 'Noto Serif TC', serif;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#2A2927] selection:text-[#F9F8F6]">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-40 bg-[#F9F8F6]/90 backdrop-blur border-b border-[#E5E2DC]">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#top" id="navBrand" class="font-serif-tc text-lg tracking-widest">姜盈禎 CHIANG YING-CHEN</a>
+      <nav class="hidden md:flex items-center gap-6 text-xs tracking-widest text-[#6B6760]">
+        <a href="#profile" class="hover:text-[#2A2927] transition-colors">基本資料</a>
+        <a href="#reels" class="hover:text-[#2A2927] transition-colors">影音專區</a>
+        <a href="#gallery" class="hover:text-[#2A2927] transition-colors">形象照</a>
+        <a href="#works" class="hover:text-[#2A2927] transition-colors">作品一覽</a>
+        <a href="#skills" class="hover:text-[#2A2927] transition-colors">技能與進修</a>
+        <a href="#contact" class="hover:text-[#2A2927] transition-colors">聯繫方式</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-5xl mx-auto px-6 py-12 space-y-24">
+
+    <!-- 一、首頁氛圍形象照與姓名 -->
+    <section class="grid md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-7 aspect-[4/5] bg-[#EAE6DF] overflow-hidden">
+        <img id="heroImage" src="https://placehold.co/800x1000/EAE6DF/7A7670?text=Hero+Portrait" alt="氛圍形象照" class="w-full h-full object-cover" />
+      </div>
+      <div class="md:col-span-5 space-y-4">
+        <p class="text-xs tracking-[0.25em] text-[#7A7670] uppercase">Actor Portfolio</p>
+        <h1 id="heroName" class="font-serif-tc text-4xl md:text-5xl tracking-wider">姜盈禎</h1>
+        <p id="heroEngName" class="font-serif-tc text-xl text-[#6B6760] tracking-widest">Chiang Ying-Chen</p>
+      </div>
+    </section>
+
+    <!-- 二、現況試鏡照與基本資料／自我介紹 -->
+    <section id="profile" class="scroll-mt-24 grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-5 space-y-3">
+        <div class="aspect-[3/4] bg-[#EAE6DF] overflow-hidden">
+          <img id="auditionMainImg" src="https://placehold.co/600x800/EAE6DF/7A7670?text=Audition+Photo" alt="現況試鏡照" class="w-full h-full object-cover" />
+        </div>
+        <div id="auditionButtons" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="md:col-span-7 flex flex-col justify-center space-y-6">
+        <h2 class="font-serif-tc text-2xl tracking-wider border-b border-[#E5E2DC] pb-3">基本資料 / Profile</h2>
+
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-6 text-sm">
+          <div><dt class="text-[#7A7670] text-xs mb-0.5">姓名</dt><dd id="profileName">姜盈禎 Chiang Ying-Chen</dd></div>
+          <div><dt class="text-[#7A7670] text-xs mb-0.5">生日</dt><dd id="profileBirthday">—</dd></div>
+          <div><dt class="text-[#7A7670] text-xs mb-0.5">身高 / 體重</dt><dd id="profileMeasurements">— cm / — kg</dd></div>
+          <div><dt class="text-[#7A7670] text-xs mb-0.5">學歷背景</dt><dd id="profileEducation" class="whitespace-pre-line">—</dd></div>
+        </dl>
+
+        <p id="profileBio" class="text-sm leading-relaxed text-[#4A4844] whitespace-pre-line">資料載入中...</p>
+
+        <!-- 動態經紀欄位（有填才顯示） -->
+        <div id="profileMgmtBlock" class="hidden pt-4 border-t border-[#E5E2DC] text-sm space-y-1">
+          <p class="text-xs tracking-widest text-[#7A7670] uppercase">經紀聯繫 / Management</p>
+          <p id="profileMgmtText" class="text-[#2A2927]"></p>
+        </div>
+
+        <!-- 自我介紹區保留聯繫方式 -->
+        <div class="pt-4 border-t border-[#E5E2DC] flex flex-wrap items-center gap-4 text-sm">
+          <button onclick="copyEmail()" class="px-4 py-2 border border-[#2A2927] hover:bg-[#2A2927] hover:text-[#F9F8F6] transition-colors text-xs tracking-wider">
+            複製 Email：<span id="inlineEmailText">—</span>
+          </button>
+          <a id="profileIgLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-xs tracking-wider underline underline-offset-4 hover:text-[#7A7670]">
+            Instagram: <span id="profileIgText"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三、Showreel 與各語言自我介紹（並排點擊放大播放） -->
+    <section id="reels" class="scroll-mt-24 space-y-12">
+      <div id="showreelBlock" class="space-y-4">
+        <h2 class="font-serif-tc text-2xl tracking-wider border-b border-[#E5E2DC] pb-3">Showreel</h2>
+        <div class="aspect-video bg-[#EAE6DF] overflow-hidden">
+          <iframe id="showreelFrame" class="w-full h-full" src="" title="Showreel" frameborder="0" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <div id="selfTapeBlock" class="space-y-4">
+        <h3 class="font-serif-tc text-lg tracking-wider">各語言自我介紹 / Self-Tape</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="selfTapeGrid"></div>
+      </div>
+    </section>
+
+    <!-- 三之一、其他形象照／生活照／造型照 -->
+    <section id="gallery" class="hidden scroll-mt-24 space-y-6">
+      <h2 class="font-serif-tc text-2xl tracking-wider border-b border-[#E5E2DC] pb-3">形象照與生活照 / Gallery</h2>
+      <div id="galleryGrid" class="grid grid-cols-2 md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 四、作品一覽 -->
+    <section id="works" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#E5E2DC] pb-3">
+        <h2 class="font-serif-tc text-2xl tracking-wider">作品一覽 / Filmography</h2>
+        <div class="flex flex-wrap gap-2 text-xs" id="workFilters"></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="worksGrid"></div>
+    </section>
+
+    <!-- 五、重點標籤（語言、運動、才藝）與六、課程進修 -->
+    <section id="skills" class="scroll-mt-24 space-y-12">
+      <div class="space-y-6">
+        <h2 class="font-serif-tc text-2xl tracking-wider border-b border-[#E5E2DC] pb-3">重點標籤 / Skills</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+          <div>
+            <h3 class="text-xs tracking-widest text-[#7A7670] uppercase mb-3">語言能力</h3>
+            <div id="skillsLang" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div>
+            <h3 class="text-xs tracking-widest text-[#7A7670] uppercase mb-3">運動</h3>
+            <div id="skillsSport" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div>
+            <h3 class="text-xs tracking-widest text-[#7A7670] uppercase mb-3">才藝</h3>
+            <div id="skillsTalent" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-6">
+        <h2 class="font-serif-tc text-2xl tracking-wider border-b border-[#E5E2DC] pb-3">課程進修 / Training</h2>
+        <ul id="trainingList" class="divide-y divide-[#E5E2DC] text-sm"></ul>
+      </div>
+    </section>
+
+    <!-- 七、底部聯繫方式與 PDF 履歷下載 -->
+    <footer id="contact" class="scroll-mt-24 pt-12 border-t border-[#E5E2DC] pb-16 space-y-6">
+      <h2 id="contactHeading" class="font-serif-tc text-2xl tracking-wider">工作聯繫 / Contact</h2>
+      <div id="footerMgmtBlock" class="hidden space-y-1 text-sm bg-[#F2F0EC] p-5">
+        <p class="font-medium" id="footerMgmtCompany"></p>
+        <p id="footerMgmtAgent" class="text-[#4A4844]"></p>
+        <p id="footerMgmtPhone" class="text-[#4A4844]"></p>
+        <p id="footerMgmtEmail" class="text-[#4A4844]"></p>
+      </div>
+      <div class="flex flex-wrap items-center gap-6 text-sm">
+        <button onclick="copyEmail()" class="underline underline-offset-4 hover:text-[#7A7670]">
+          Email: <span id="footerEmailText">—</span>（點擊複製）
+        </button>
+        <a id="footerIgLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden underline underline-offset-4 hover:text-[#7A7670]">
+          Instagram: <span id="footerIgText"></span>
+        </a>
+      </div>
+
+      <!-- 方式一：PDF 履歷下載按鈕（請將 PDF 命名為 Chiang_Ying_Chen_CV.pdf 並與 index.html 放同資料夾） -->
+      <div class="pt-2">
+        <a href="Chiang_Ying_Chen_CV.pdf" download="姜盈禎_Chiang_Ying_Chen_演員履歷.pdf" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-2 px-5 py-2.5 border border-[#2A2927] text-[#2A2927] text-xs tracking-widest uppercase hover:bg-[#2A2927] hover:text-[#F9F8F6] transition-colors">
+          <span>下載 PDF 版履歷</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+          </svg>
+        </a>
+      </div>
+
+      <p class="text-xs text-[#9A9690] pt-6">© 2026 姜盈禎 Chiang Ying-Chen. All Rights Reserved.</p>
+    </footer>
+  </main>
+
+  <!-- 影片放大播放彈窗（Self-tape Modal） -->
+  <div id="videoModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4" onclick="closeVideoModal(event)">
+    <div class="relative w-full max-w-3xl bg-[#2A2927] p-2">
+      <button onclick="closeVideoModal()" class="absolute -top-9 right-0 text-white text-sm tracking-widest hover:opacity-70">關閉 ✕</button>
+      <div class="aspect-video w-full">
+        <iframe id="videoModalFrame" class="w-full h-full" src="" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- 圖片放大預覽彈窗（Gallery Lightbox） -->
+  <div id="imageModal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4" onclick="closeImageModal(event)">
+    <div class="relative max-w-4xl max-h-[90vh]">
+      <button onclick="closeImageModal()" class="absolute -top-9 right-0 text-white text-sm tracking-widest hover:opacity-70">關閉 ✕</button>
+      <img id="imageModalSrc" src="" alt="" class="max-w-full max-h-[85vh] object-contain" />
+    </div>
+  </div>
+
+  <!-- 作品詳情彈窗（Work Detail Modal） -->
+  <div id="workModal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto" onclick="closeWorkModal(event)">
+    <div class="relative w-full max-w-3xl bg-[#F9F8F6] max-h-[90vh] overflow-y-auto p-6 md:p-8 space-y-6">
+      <button onclick="closeWorkModal()" class="absolute top-4 right-5 text-xl text-[#7A7670] hover:text-[#2A2927]">✕</button>
+
+      <div>
+        <p id="modalCategoryYear" class="text-xs tracking-widest text-[#7A7670] uppercase mb-1"></p>
+        <h3 id="modalTitle" class="font-serif-tc text-2xl md:text-3xl tracking-wider"></h3>
+      </div>
+
+      <div class="aspect-[16/10] bg-[#EAE6DF] overflow-hidden">
+        <img id="modalMainImg" src="" alt="作品劇照" class="w-full h-full object-cover" />
+      </div>
+
+      <div id="modalThumbs" class="flex gap-2 overflow-x-auto pb-1"></div>
+
+      <div class="space-y-2.5 text-sm border-t border-[#E5E2DC] pt-4">
+        <div class="flex gap-3"><span class="w-16 shrink-0 text-[#7A7670]">出品</span><span id="modalCompany"></span></div>
+        <div class="flex gap-3"><span class="w-16 shrink-0 text-[#7A7670]">導演</span><span id="modalDirector"></span></div>
+        <div class="flex gap-3"><span class="w-16 shrink-0 text-[#7A7670]">演出角色</span><span id="modalRole"></span></div>
+        <!-- 獎項列：空白時自動隱藏 -->
+        <div id="modalAwardsRow" class="flex gap-3">
+          <span class="w-16 shrink-0 text-[#7A7670]">獎項紀錄</span>
+          <span id="modalAwards" class="text-[#2A2927]"></span>
+        </div>
+      </div>
+
+      <p id="modalSynopsis" class="text-sm leading-relaxed text-[#4A4844] whitespace-pre-line"></p>
+
+      <!-- 觀看影片外部超連結按鈕：空白時自動隱藏 -->
+      <div class="pt-2">
+        <a id="modalVideoBtn" href="#" target="_blank" rel="noopener noreferrer"
+           class="hidden inline-flex items-center gap-2 px-5 py-2.5 bg-[#2A2927] text-[#F9F8F6] text-xs tracking-widest uppercase hover:bg-[#4A4844] transition-colors">
+          <span>觀看完整影片 / 片段</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ★ 已填入你的 5 條 Google 試算表「發佈到網路 (.csv)」網址 ★
+    // =========================================================================
+    const SHEET_URLS = {
+      profile:   "https://docs.google.com/spreadsheets/d/e/2PACX-1vSPcYzaCYl_DDzMDT_nhVH6lfQavLMrIwMcX0Hmw__ry1EKbhKgZslUJp3TuHrarmTmztpZ-oKIWfuh/pub?gid=1365224436&single=true&output=csv",
+      photos:    "https://docs.google.com/spreadsheets/d/e/2PACX-1vSPcYzaCYl_DDzMDT_nhVH6lfQavLMrIwMcX0Hmw__ry1EKbhKgZslUJp3TuHrarmTmztpZ-oKIWfuh/pub?gid=328222974&single=true&output=csv",
+      selfTapes: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSPcYzaCYl_DDzMDT_nhVH6lfQavLMrIwMcX0Hmw__ry1EKbhKgZslUJp3TuHrarmTmztpZ-oKIWfuh/pub?gid=329442669&single=true&output=csv",
+      works:     "https://docs.google.com/spreadsheets/d/e/2PACX-1vSPcYzaCYl_DDzMDT_nhVH6lfQavLMrIwMcX0Hmw__ry1EKbhKgZslUJp3TuHrarmTmztpZ-oKIWfuh/pub?gid=382408150&single=true&output=csv",
+      skills:    "https://docs.google.com/spreadsheets/d/e/2PACX-1vSPcYzaCYl_DDzMDT_nhVH6lfQavLMrIwMcX0Hmw__ry1EKbhKgZslUJp3TuHrarmTmztpZ-oKIWfuh/pub?gid=0&single=true&output=csv"
+    };
+
+    // 全域狀態
+    let globalEmail = "";
+    let auditionPhotos = [];
+    let portfolioData = [];
+    const categories = ["全部", "短片", "MV", "影集", "電影", "劇場"];
+    let currentCategory = "全部";
+
+    // 工具：讀取單一 CSV 分頁
+    function fetchCSV(url) {
+      return new Promise((resolve) => {
+        if (!url || !url.startsWith("http")) {
+          resolve([]);
+          return;
+        }
+        Papa.parse(url, {
+          download: true,
+          header: true,
+          skipEmptyLines: true,
+          complete: (res) => resolve(res.data || []),
+          error: () => resolve([])
+        });
+      });
+    }
+
+    // 工具：將一般 YouTube 網址轉成 embed 嵌入網址
+    function toEmbedUrl(url) {
+      if (!url) return "";
+      const match = url.match(/(?:embed\/|v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (match && match[1]) return `https://www.youtube.com/embed/${match[1]}`;
+      return url.trim();
+    }
+
+    // 工具：自動抓取 YouTube 預設縮圖（有填自訂縮圖就優先用自訂的）
+    function getSelfTapeThumb(item) {
+      if (item["縮圖網址"] && item["縮圖網址"].trim() !== "") {
+        return item["縮圖網址"].trim();
+      }
+      const match = (item["影片嵌入連結"] || "").match(/(?:embed\/|v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (match && match[1]) {
+        return `https://img.youtube.com/vi/${match[1]}/maxresdefault.jpg`;
+      }
+      return `https://placehold.co/640x360/EAE6DF/7A7670?text=${encodeURIComponent(item["語言"] || "Self-Tape")}`;
+    }
+
+    // 1. 渲染基本資料與經紀欄位
+    function renderProfile(rows) {
+      const data = rows[0] || {};
+      const name = data["姓名"] || "姜盈禎";
+      const engName = data["英文名"] || "Chiang Ying-Chen";
+
+      document.getElementById("navBrand").textContent = `${name} ${engName}`.toUpperCase();
+      document.getElementById("heroName").textContent = name;
+      document.getElementById("heroEngName").textContent = engName;
+      document.getElementById("profileName").textContent = `${name} ${engName}`.trim();
+      document.getElementById("profileBirthday").textContent = data["生日"] || "—";
+
+      const h = data["身高"] ? `${data["身高"]} cm` : "— cm";
+      const w = data["體重"] ? `${data["體重"]} kg` : "— kg";
+      document.getElementById("profileMeasurements").textContent = `${h} / ${w}`;
+      document.getElementById("profileEducation").textContent = data["學歷"] || "—";
+      document.getElementById("profileBio").textContent = data["自我介紹"] || "";
+
+      if (data["首頁氛圍照網址"]) {
+        document.getElementById("heroImage").src = data["首頁氛圍照網址"].trim();
+      }
+
+      // 聯繫 Email 與 IG
+      globalEmail = (data["聯繫Email"] || "").trim();
+      document.getElementById("inlineEmailText").textContent = globalEmail || "—";
+      document.getElementById("footerEmailText").textContent = globalEmail || "—";
+
+      const igAccount = (data["IG帳號"] || "").trim();
+      const igLink = (data["IG連結"] || "").trim();
+      if (igLink) {
+        ["profileIgLink", "footerIgLink"].forEach(id => {
+          const el = document.getElementById(id);
+          el.href = igLink;
+          el.classList.remove("hidden");
+        });
+        document.getElementById("profileIgText").textContent = igAccount || igLink;
+        document.getElementById("footerIgText").textContent = igAccount || igLink;
+      }
+
+      // Showreel
+      const showreelUrl = toEmbedUrl(data["Showreel連結"]);
+      if (showreelUrl) {
+        document.getElementById("showreelFrame").src = showreelUrl;
+      } else {
+        document.getElementById("showreelBlock").classList.add("hidden");
+      }
+
+      // 經紀公司資訊（全部留白自動隱藏）
+      const company = (data["經紀公司"] || "").trim();
+      const agent = (data["聯絡窗口"] || "").trim();
+      const phone = (data["經紀電話"] || "").trim();
+      const mgmtEmail = (data["經紀Email"] || "").trim();
+
+      if (company || agent || phone || mgmtEmail) {
+        document.getElementById("profileMgmtBlock").classList.remove("hidden");
+        document.getElementById("profileMgmtText").textContent = [company, agent].filter(Boolean).join(" / ");
+        document.getElementById("contactHeading").textContent = "經紀聯繫 / Management";
+        document.getElementById("footerMgmtBlock").classList.remove("hidden");
+        document.getElementById("footerMgmtCompany").textContent = company;
+        document.getElementById("footerMgmtAgent").textContent = agent ? `聯絡窗口：${agent}` : "";
+        document.getElementById("footerMgmtPhone").textContent = phone ? `電話：${phone}` : "";
+        document.getElementById("footerMgmtEmail").textContent = mgmtEmail ? `信箱：${mgmtEmail}` : "";
+      }
+    }
+
+    // 2. 渲染照片區（現況試鏡照 + 其他形象照／生活照）
+    function renderPhotos(rows) {
+      auditionPhotos = rows.filter(r => (r["類別"] || "").trim() === "試鏡照" && r["圖片網址"]);
+      const galleryPhotos = rows.filter(r => (r["類別"] || "").trim() === "其他形象照" && r["圖片網址"]);
+
+      if (auditionPhotos.length > 0) {
+        document.getElementById("auditionMainImg").src = auditionPhotos[0]["圖片網址"].trim();
+        document.getElementById("auditionButtons").innerHTML = auditionPhotos.map((p, idx) => `
+          <button onclick="switchAuditionImg(${idx})" class="flex-1 min-w-[70px] py-2 text-xs border border-[#D8D4CC] hover:border-[#2A2927] transition-colors">
+            ${p["圖片說明或角度"] || `照片 ${idx + 1}`}
+          </button>
+        `).join("");
+      }
+
+      if (galleryPhotos.length > 0) {
+        document.getElementById("gallery").classList.remove("hidden");
+        document.getElementById("galleryGrid").innerHTML = galleryPhotos.map(p => `
+          <div onclick="openImageModal('${p["圖片網址"].trim()}')" class="aspect-[4/5] bg-[#EAE6DF] overflow-hidden cursor-pointer group">
+            <img src="${p["圖片網址"].trim()}" alt="${p["圖片說明或角度"] || "形象照"}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+        `).join("");
+      }
+    }
+
+    function switchAuditionImg(idx) {
+      if (auditionPhotos[idx]) {
+        document.getElementById("auditionMainImg").src = auditionPhotos[idx]["圖片網址"].trim();
+      }
+    }
+
+    // 3. 渲染各語言自我介紹影片
+    function renderSelfTapes(rows) {
+      const valid = rows.filter(r => r["影片嵌入連結"]);
+      if (valid.length === 0) {
+        document.getElementById("selfTapeBlock").classList.add("hidden");
+        return;
+      }
+      document.getElementById("selfTapeGrid").innerHTML = valid.map(item => {
+        const embedUrl = toEmbedUrl(item["影片嵌入連結"]);
+        const thumbUrl = getSelfTapeThumb(item);
+        const ytMatch = (item["影片嵌入連結"] || "").match(/(?:embed\/|v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+        const fallbackUrl = ytMatch ? `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg` : "";
+
+        return `
+          <button onclick="openVideoModal('${embedUrl}')" class="group text-left space-y-2">
+            <div class="relative aspect-video bg-[#EAE6DF] overflow-hidden">
+              <img
+                src="${thumbUrl}"
+                alt="${item["語言"] || "自我介紹"}"
+                onerror="if('${fallbackUrl}' && this.src !== '${fallbackUrl}') this.src='${fallbackUrl}';"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+              />
+              <div class="absolute inset-0 bg-black/25 flex items-center justify-center group-hover:bg-black/40 transition-colors">
+                <span class="w-11 h-11 rounded-full bg-[#F9F8F6]/90 text-[#2A2927] flex items-center justify-center text-sm pl-0.5">▶</span>
+              </div>
+            </div>
+            <p class="text-sm tracking-wider">${item["語言"] || ""}</p>
+          </button>
+        `;
+      }).join("");
+    }
+
+    // 4. 渲染作品清單與分類篩選
+    function renderFilters() {
+      document.getElementById("workFilters").innerHTML = categories.map(cat => `
+        <button onclick="filterWorks('${cat}')"
+          class="px-3 py-1 border transition-colors ${cat === currentCategory ? 'bg-[#2A2927] text-[#F9F8F6] border-[#2A2927]' : 'border-[#D8D4CC] hover:border-[#2A2927]'}">
+          ${cat}
+        </button>
+      `).join("");
+    }
+
+    function filterWorks(cat) {
+      currentCategory = cat;
+      renderFilters();
+      renderWorks();
+    }
+
+    function renderWorks() {
+      const list = currentCategory === "全部" ? portfolioData : portfolioData.filter(w => w.category === currentCategory);
+      document.getElementById("worksGrid").innerHTML = list.map(work => `
+        <article onclick="openWorkModal(${work.id})" class="group cursor-pointer space-y-2.5">
+          <div class="aspect-[16/10] bg-[#EAE6DF] overflow-hidden">
+            <img src="${work.cover || 'https://placehold.co/800x500/EAE6DF/7A7670?text=Still'}" alt="${work.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="flex justify-between items-end gap-2">
+            <h3 class="font-serif-tc text-lg leading-none">${work.title}</h3>
+            <div class="text-right leading-tight shrink-0">
+              <p class="text-xs text-[#7A7670]">${work.year}</p>
+              <p class="text-xs text-[#4A4844]">${work.role}</p>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openWorkModal(id) {
+      const work = portfolioData.find(w => w.id === id);
+      if (!work) return;
+
+      document.getElementById("modalCategoryYear").textContent = [work.category, work.year].filter(Boolean).join(" · ");
+      document.getElementById("modalTitle").textContent = work.title;
+      document.getElementById("modalMainImg").src = work.stills[0] || work.cover || "";
+      document.getElementById("modalCompany").textContent = work.company || "—";
+      document.getElementById("modalDirector").textContent = work.director || "—";
+      document.getElementById("modalRole").textContent = work.role || "—";
+      document.getElementById("modalSynopsis").textContent = work.synopsis || "";
+
+      // 獎項：留白自動隱藏整列
+      const awardsRow = document.getElementById("modalAwardsRow");
+      const awardsEl = document.getElementById("modalAwards");
+      if (work.awards && work.awards.trim() !== "") {
+        awardsEl.textContent = work.awards;
+        awardsRow.classList.remove("hidden");
+      } else {
+        awardsEl.textContent = "";
+        awardsRow.classList.add("hidden");
+      }
+
+      // 觀看影片按鈕：留白自動隱藏
+      const videoBtn = document.getElementById("modalVideoBtn");
+      if (work.videoUrl && work.videoUrl.trim() !== "") {
+        videoBtn.href = work.videoUrl;
+        videoBtn.classList.remove("hidden");
+      } else {
+        videoBtn.href = "#";
+        videoBtn.classList.add("hidden");
+      }
+
+      // 其他劇照縮圖
+      const thumbsEl = document.getElementById("modalThumbs");
+      thumbsEl.innerHTML = work.stills.map(url => `
+        <img src="${url}" onclick="document.getElementById('modalMainImg').src='${url}'" class="w-24 h-16 object-cover cursor-pointer opacity-80 hover:opacity-100 border border-[#E5E2DC]" />
+      `).join("");
+
+      document.getElementById("workModal").classList.remove("hidden");
+    }
+
+    function closeWorkModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById("workModal").classList.add("hidden");
+    }
+
+    // 5. 渲染重點標籤（語言、運動、才藝）與課程進修
+    function renderSkills(rows) {
+      const renderPills = (targetId, categoryName) => {
+        const items = rows.filter(r => (r["類別"] || "").trim() === categoryName && r["項目名稱"]);
+        document.getElementById(targetId).innerHTML = items.map(i => `
+          <span class="px-3 py-1 bg-[#F2F0EC] rounded-full">${i["項目名稱"].trim()}</span>
+        `).join("");
+      };
+      renderPills("skillsLang", "語言");
+      renderPills("skillsSport", "運動");
+      renderPills("skillsTalent", "才藝");
+
+      const trainings = rows.filter(r => (r["類別"] || "").trim() === "課程進修" && r["項目名稱"]);
+      document.getElementById("trainingList").innerHTML = trainings.map(t => `
+        <li class="py-3 flex justify-between gap-4">
+          <span>${t["項目名稱"].trim()}</span>
+          <span class="text-[#7A7670] shrink-0">${(t["年份"] || "").trim()}</span>
+        </li>
+      `).join("");
+    }
+
+    // 彈窗與複製輔助函式
+    function copyEmail() {
+      if (!globalEmail) return;
+      navigator.clipboard.writeText(globalEmail).then(() => alert("已複製 Email：" + globalEmail));
+    }
+
+    function openVideoModal(url) {
+      document.getElementById("videoModalFrame").src = url + (url.includes("?") ? "&" : "?") + "autoplay=1";
+      document.getElementById("videoModal").classList.remove("hidden");
+    }
+
+    function closeVideoModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById("videoModalFrame").src = "";
+      document.getElementById("videoModal").classList.add("hidden");
+    }
+
+    function openImageModal(src) {
+      document.getElementById("imageModalSrc").src = src;
+      document.getElementById("imageModal").classList.remove("hidden");
+    }
+
+    function closeImageModal(e) {
+      if (e && e.target !== e.currentTarget) return;
+      document.getElementById("imageModalSrc").src = "";
+      document.getElementById("imageModal").classList.add("hidden");
+    }
+
+    // 啟動：同步讀取 5 個 Google 試算表分頁
+    async function initPortfolio() {
+      renderFilters();
+      const [profileRows, photoRows, selfTapeRows, workRows, skillRows] = await Promise.all([
+        fetchCSV(SHEET_URLS.profile),
+        fetchCSV(SHEET_URLS.photos),
+        fetchCSV(SHEET_URLS.selfTapes),
+        fetchCSV(SHEET_URLS.works),
+        fetchCSV(SHEET_URLS.skills)
+      ]);
+
+      renderProfile(profileRows);
+      renderPhotos(photoRows);
+      renderSelfTapes(selfTapeRows);
+
+      portfolioData = workRows
+        .filter(r => r["片名"] && r["片名"].trim() !== "")
+        .map((r, idx) => {
+          const extraStills = (r["其他劇照網址"] || "")
+            .split(",")
+            .map(s => s.trim())
+            .filter(Boolean);
+          const cover = (r["封面劇照網址"] || "").trim();
+          const stills = [cover, ...extraStills].filter(Boolean);
+          return {
+            id: idx + 1,
+            category: (r["分類"] || "").trim(),
+            title: (r["片名"] || "").trim(),
+            year: (r["年份"] || "").trim(),
+            role: (r["飾"] || "").trim(),
+            cover,
+            company: (r["出品"] || "").trim(),
+            director: (r["導演"] || "").trim(),
+            awards: (r["獎項"] || "").trim(),
+            synopsis: (r["作品簡介"] || "").trim(),
+            videoUrl: (r["觀看影片連結"] || "").trim(),
+            stills
+          };
+        });
+      renderWorks();
+      renderSkills(skillRows);
+    }
+
+    initPortfolio();
+  </script>
+</body>
+</html>
