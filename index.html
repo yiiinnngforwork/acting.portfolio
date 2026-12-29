@@ -518,7 +518,7 @@
         gridEl.innerHTML = list.map(work => {
           const roleText = work.role ? (work.role.startsWith("飾") ? work.role : `飾 ${work.role}`) : "";
           const badgeHtml = work.roleLevel
-            ? `<span class="absolute top-3 right-3 px-2 py-0.5 bg-white/70 backdrop-blur-sm text-[#2A2927] text-xs font-medium tracking-wider shadow-sm">${work.roleLevel}</span>`
+            ? `<span class="absolute top-3 right-3 px-2 py-0.5 bg-white/70 backdrop-blur-sm text-[#5A5650] text-xs font-medium tracking-wider shadow-sm">${work.roleLevel}</span>`
             : "";
           return `
             <article onclick="openWorkModal(${work.id})" class="group cursor-pointer">
