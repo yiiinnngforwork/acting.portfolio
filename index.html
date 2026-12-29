@@ -477,7 +477,6 @@
       renderWorks();
     }
 
-   function renderWorks() {
   let currentWorkView = "grid"; // 預設為圖卡模式 ("grid" 或 "list")
 
     function switchWorkView(mode) {
@@ -545,9 +544,10 @@
                 <span class="text-[#4A4844]">${roleText}</span>
               </div>
             </article>
-    `;
-  }).join("");
-}
+            `;
+        }).join("");
+      }
+    }
 
     function openWorkModal(id) {
       const work = portfolioData.find(w => w.id === id);
